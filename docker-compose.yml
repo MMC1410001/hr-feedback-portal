@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  acmevoice-dashboard-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=https://api.example.com
+        - VITE_MAIL_API_BASE_URL=https://api.example.com
+    container_name: acmevoice-dashboard-prod
+    expose:
+        - "80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+
+  acmevoice-dashboard-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=https://api.example.com
+        - VITE_MAIL_API_BASE_URL=https://api.example.com
+    container_name: acmevoice-dashboard-dev
+    expose:
+        - "80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
